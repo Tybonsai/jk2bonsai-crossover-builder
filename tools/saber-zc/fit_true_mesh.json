@@ -1,0 +1,6 @@
+{
+ "emissive": 7.2395431968340604,
+ "bloom_gain": 0.75,
+ "bloom_sigma_over_length": 0.04,
+ "mean_abs_err_8bit": 18.328505673289058
+}

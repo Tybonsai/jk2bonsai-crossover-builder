@@ -1,0 +1,110 @@
+# Builds the builder's download on every push and pull request to main. A push to main whose VERSION.txt
+# names a version that has no release yet makes release v<version> with it.
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CUE4PARSE: https://github.com/FabianFG/CUE4Parse.git
+  CUE4PARSE_REV: d05e5859ad240be10c9d5c8344f5de7c072123d0
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+
+    - name: CUE4Parse, at the revision this was made with
+      shell: bash
+      run: |
+        git init -q .local/deps/CUE4Parse
+        cd .local/deps/CUE4Parse
+        git fetch -q --depth 1 "$CUE4PARSE" "$CUE4PARSE_REV"
+        git checkout -q FETCH_HEAD
+        git submodule update --init --recursive --depth 1 CUE4Parse-Natives/ACL/external/acl
+
+    - name: Clip decompressor
+      shell: bash
+      run: |
+        cmake -S .local/deps/CUE4Parse/CUE4Parse-Natives -B build/natives -A x64
+        cmake --build build/natives --config Release
+        mkdir -p build/helpers
+        cp "$(find build/natives .local/deps/CUE4Parse/CUE4Parse-Natives/bin -name CUE4Parse-Natives.dll | head -n 1)" build/helpers/
+
+    - name: Mesh exporter
+      shell: bash
+      run: >
+        dotnet publish tools/zc-port/export-mesh/export-mesh.csproj -c Release -r win-x64 --self-contained
+        -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+        -o build/exporter
+
+    - name: Window
+      shell: bash
+      run: dotnet build tools/builder/window/window.csproj -c Release -o build/window
+
+    - name: Licences of what the helpers are made of
+      shell: bash
+      run: |
+        mkdir -p build/licenses
+        parse=.local/deps/CUE4Parse
+        acl=$parse/CUE4Parse-Natives/ACL/external/acl
+        dotnet=$(dirname "$(command -v dotnet)")
+        cp $parse/LICENSE build/licenses/CUE4Parse-LICENSE.txt
+        cp $parse/NOTICE build/licenses/CUE4Parse-NOTICE.txt
+        cp $acl/LICENSE build/licenses/ACL-LICENSE.txt
+        cp $acl/external/rtm/LICENSE build/licenses/RTM-LICENSE.txt
+        cp "$dotnet/LICENSE.txt" build/licenses/dotnet-LICENSE.txt
+        cp "$dotnet/ThirdPartyNotices.txt" build/licenses/dotnet-ThirdPartyNotices.txt
+        python tools/builder/library_licenses.py .local/deps/dotnet/export-mesh/obj/project.assets.json build/licenses/exporter-libraries.txt
+
+    - name: Package
+      shell: bash
+      run: |
+        python tools/builder/package.py --window build/window --exporter build/exporter/export-mesh.exe --natives build/helpers/CUE4Parse-Natives.dll --licenses build/licenses
+        # it starts with its own Python, finds its scripts and says which games are missing here (exit code 1)
+        dist/addons/jk2bonsai-crossover-builder/python/python.exe dist/addons/jk2bonsai-crossover-builder/tools/builder/games.py --json
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: jk2bonsai-crossover-builder
+        path: dist/*.zip
+        if-no-files-found: error
+
+  release:
+    name: Release (when VERSION.txt is new)
+    needs: windows
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # the tag and the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v4
+      with:
+        name: jk2bonsai-crossover-builder
+        path: packages
+    - name: Release
+      run: |
+        version=$(head -n 1 VERSION.txt | tr -d '[:space:]')
+        if gh release view "v$version" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+          echo "v$version is released already: nothing to do"
+          exit 0
+        fi
+        awk -v v="$version" '/^## /{p = ($2 == v)} p' CHANGELOG.md | tail -n +2 > release-notes.md
+        grep -q '[^[:space:]]' release-notes.md || { echo "CHANGELOG.md has no section '## $version'"; exit 1; }
+        gh release create "v$version" packages/*.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$version" --notes-file release-notes.md

@@ -1,0 +1,4 @@
+[
+ {"anim": "BOTH_STAND1", "clip": "Hawks_conversation_idle", "loop": true, "note": "unarmed / saber-off idle: Hawks' own idle. Every gun slot is a Battlefront II clip: clips_bf2.json"},
+ {"anim": "BOTH_SABERFAST_STANCE", "layer": "A_Unarmed_Idle", "amount": 1.0, "note": "fast (blue) style stance, a 2-frame held pose in JK2: keep the pose, add an idle's upper-body motion. The medium and strong stances, the gun stances and shots are Battlefront II clips: clips_bf2.json"}
+]

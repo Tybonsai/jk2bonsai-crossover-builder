@@ -1,0 +1,12 @@
+// What the builder runs on, put into its download by tools/builder/package.py, which checks each file's
+// size and SHA-256 against this list: Python's embeddable package for Windows, and the libraries the
+// build's scripts use.
+//
+// <part> <file> <bytes> <sha256> <address>
+python python-3.12.10-embed-amd64.zip 11133606 4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3 https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip
+wheel numpy-2.5.5-cp312-cp312-win_amd64.whl 12580189 919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30 https://files.pythonhosted.org/packages/d1/71/b1ce51834c21020d189332979d38ba7350eb6cd7ca8c8ec424a663b0ca6f/numpy-2.5.5-cp312-cp312-win_amd64.whl
+wheel scipy-1.18.1-cp312-cp312-win_amd64.whl 36658278 5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2 https://files.pythonhosted.org/packages/39/e7/979fd14e75008623df31ba70d6bb144700f68feadcea042021c06a05bf82/scipy-1.18.1-cp312-cp312-win_amd64.whl
+wheel pillow-13.0.0-cp312-cp312-win_amd64.whl 7272166 ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl
+wheel texture2ddecoder-1.0.6-cp311-abi3-win_amd64.whl 64500 1bad8209d9dfbfc7daf13ea2e545236ea2bbc1e423b2992b6e7563909975a47b https://files.pythonhosted.org/packages/ac/f8/cbbefcb1b3435aea8ef1b3d65622c933f79ea7c70af4d4571f667277cc86/texture2ddecoder-1.0.6-cp311-abi3-win_amd64.whl
+wheel lz4-4.4.5-cp312-cp312-win_amd64.whl 99497 713a777de88a73425cf08eb11f742cd2c98628e79a8673d6a52e3c5f0c116f33 https://files.pythonhosted.org/packages/a5/0b/a54cd7406995ab097fceb907c7eb13a6ddd49e0b231e448f1a81a50af65c/lz4-4.4.5-cp312-cp312-win_amd64.whl
+wheel zstandard-0.26.0-cp312-cp312-win_amd64.whl 541778 9e8bab3f46895deceff6f1476d06023c691ba4915d3b40f593a93af30621212a https://files.pythonhosted.org/packages/64/ad/2984cd6fcb24fedfe84e6180c775b4021d4dc3fec2b046aeb648211ee09d/zstandard-0.26.0-cp312-cp312-win_amd64.whl

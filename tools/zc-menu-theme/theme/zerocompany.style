@@ -1,0 +1,772 @@
+// The Zero Company look of the menu model: ui/themes/zerocompany.style in the theme's package
+// (build_zc_menus.py packs it with the art it names, ui/mvtheme/*). It is read over the default look
+// (assets/ui/themes/default.style) and names kinds of things only, never a page, tab or option.
+// A property ends with ; (or the rule's }).
+
+title "Zero Company"	// its name in Setup's Menu Theme list (the first thing in the file)
+
+#define G1			0.624 0.655 0.667 1
+#define LIGHT		0.918 0.878 0.820 1
+#define DARK		0.012 0.051 0.106 1
+#define BLUE		0.302 0.439 0.506 1
+#define YELLOW		0.992 0.698 0.286 1
+#define LINE		0.624 0.655 0.667 0.3
+#define FRAME		0.624 0.655 0.667 0.45
+#define CLEAR		0.012 0.051 0.106 0
+
+// ---- the whole look ------------------------------------------------------------------------------
+
+// the theme's fonts and cursor (as its menus' assetGlobalDef), over default's JK2 ones
+assets {
+	font "zcm_label" 18 ; smallFont "zcm_body" 18 ; bigFont "zcm_title" 18 ; cursor "ui/zc/cursor" ;
+	shadowColor 0 0 0 0
+}
+
+// ---- screens -------------------------------------------------------------------------------------
+
+// a page: the art, the crumb over the title, the hairlines, the help panel's edge, the Esc key cap
+screen {
+	rect 0 0 640 480 ; fullscreen 1 ; background none ;
+	focuscolor LIGHT ; disablecolor 0.192 0.204 0.231 1 ; outlinecolor 0.624 0.655 0.667 0.25 ;
+	rowValueX 158 ; focusPlate "ui/mvtheme/plate" ;
+	descScale 0.6 ; desccolor G1 ; descAlignment ITEM_ALIGN_LEFT ;
+	decor { image "ui/mvtheme/bg" rect 0 0 640 480 }
+	decor { rect 53 17 300 10 text "JEDI KNIGHT II" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 53 80 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 386 92 0.6 328 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 394 92 1.4 22 style WINDOW_STYLE_FILLED backcolor 0.918 0.878 0.820 0.9 }
+	decor { rect 53 432 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { image "ui/mvtheme/keycap" rect 53 442 15 11 }
+	decor { rect 53 442 15 11 text "ESC" font 2 textscale 0.34 textalign ITEM_ALIGN_CENTER textalignx 7.5 textaligny 2.2 forecolor G1 }
+}
+// in game: over the game, darkened, with the edge line instead of the art
+screen.page:ingame {
+	fullscreen 0 ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.012 0.051 0.106 0.93 }
+	decor { rect 22.7 0 0.7 480 style WINDOW_STYLE_FILLED backcolor 0.624 0.655 0.667 0.35 }
+	decor { rect 53 17 300 10 text "JEDI KNIGHT II" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 53 80 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 386 92 0.6 328 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 394 92 1.4 22 style WINDOW_STYLE_FILLED backcolor 0.918 0.878 0.820 0.9 }
+	decor { rect 53 432 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { image "ui/mvtheme/keycap" rect 53 442 15 11 }
+	decor { rect 53 442 15 11 text "ESC" font 2 textscale 0.34 textalign ITEM_ALIGN_CENTER textalignx 7.5 textaligny 2.2 forecolor G1 }
+}
+screen header		{ rect 53 26 400 30 }
+screen tabs			{ rect 53 62 554 15 ; direction across ; tabSize share ; gap 2 }
+screen body			{ rect 53 92 318 328 ; rowHeight 16 ; step 18 ; gap 2 ; padding 0 ; style WINDOW_STYLE_EMPTY ; background none }
+screen.page help	{ rect 394 92 213 328 ; padding 6 ; style WINDOW_STYLE_FILLED ; backcolor 0.122 0.129 0.141 0.35 }
+subtabs				{ rect 53 81 318 13 ; direction across ; tabSize fit 32 2 ; gap 6 ; after 16 ; replace none }
+// the main menu's destinations: a small row at the top right, by the crumb (no line under it)
+screen nav			{ rect 366 18 241 14 ; direction across ; gap 4 ; align right ; decor { } }
+screen actions		{ rect 72 439 535 17 ; gap 5 ; align right }
+
+// the home: the theme's backdrop (its title, linework and version line), the destinations a numbered list
+// down the left whose row lights up under the cursor (a plate, a second one inside it, the pill longer),
+// the help under it, the theme's music, the music player along the bottom right
+screen.home {
+	music "music/mp/zcmenu" ;
+	descX 53.33 ; descY 396 ; descScale 0.6 ; descAlignment ITEM_ALIGN_LEFT ;
+	decor { image "ui/zcmm/background" rect 0 0 640 480 }
+}
+screen.home header		{ rect 53.33 181 166.67 12 }
+screen.home text.title	{ font 2 ; textscale 0.42 ; forecolor BLUE ; textalignx 4.67 }
+screen.home body		{ rect 53.33 195.56 166.67 200 ; gap 4.44 ; padding 0 }
+screen.home body button {
+	width 166.67 ; height 17.78 ; font 2 ; textscale 0.62 ; textalign ITEM_ALIGN_LEFT ; textalignx 29.83 ; textaligny 3 ;
+	style WINDOW_STYLE_EMPTY ; border 0 ; forecolor G1 ; focusPlate "ui/zcmm/plate" ;
+	decor { image "ui/zcmm/pill_dim" rect 4.67 8 4 1.78 }
+	decor { image "ui/zcmm/index$n" rect 16.67 0 10.67 28.44 }
+}
+screen.home body button:twin	{ omit 0 }		// every destination in the list, as well as in the top row
+screen.home body button:focus {
+	decor { image "ui/zcmm/plate" rect 1.33 1.78 164 14.22 }
+	decor { image "ui/zcmm/pill_lit" rect 4.67 8 8 1.78 }
+}
+// add-ons, the ninth row (JK2's own look has it smaller, between Credits and the help)
+screen.home body button[home_addons]	{ rect 0 177.78 166.67 17.78 ; textscale 0.62 ; textaligny 3 }
+custom.music			{ backcolor 0.012 0.051 0.106 0.72 ; outlinecolor YELLOW ; decor { } }
+
+// an index is passed by (opening it opens its first chapter): its chapters show over each chapter instead
+screen.index			{ pass 1 }
+// a reference (the Field Manual): its chapters as the page's tabs, its topics a list down the left, a topic's
+// picture and text right of a hairline; no help panel (and no help: there is no room for it)
+screen.reference {
+	hints 0 ;
+	decor { image "ui/mvtheme/bg" rect 0 0 640 480 }
+	decor { rect 53 17 300 10 text "JEDI KNIGHT II" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 53 80 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 233 92 0.6 328 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 53 432 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { image "ui/mvtheme/keycap" rect 53 442 15 11 }
+	decor { rect 53 442 15 11 text "ESC" font 2 textscale 0.34 textalign ITEM_ALIGN_CENTER textalignx 7.5 textaligny 2.2 forecolor G1 }
+}
+screen.reference chapters	{ rect 53 62 554 15 ; direction across ; gap 2 }
+screen.reference chapters button {
+	width 66 ; height 15 ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textaligny 2.5 ; forecolor G1 ;
+	style WINDOW_STYLE_EMPTY ; border 0 ; plate "ui/mvtheme/tab_off" ; focusPlate "ui/mvtheme/tab_hover"
+}
+screen.reference chapters button:selected	{ forecolor DARK ; plate "ui/mvtheme/tab_on" }
+screen.reference tabs		{ rect 53 92 170 318 ; direction down ; tabSize upto 16.5 ; gap 1.5 }
+screen.reference tab {
+	font 2 ; textscale 0.55 ; textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textaligny 3.25 ; forecolor G1 ;
+	plate none ; focusPlate "ui/mvtheme/plate"
+}
+screen.reference tab:selected	{ forecolor LIGHT ; plate none }
+screen.reference body		{ rect 243 92 364 332 }
+image.icon					{ rect 0 2 38 50 ; align left }
+article {
+	rect 0 2 364 326 ; font 1 ; textscale 0.55 ; textalign ITEM_ALIGN_LEFT ; forecolor G1 ;
+	lineHeight 13 ; maxLineChars 64
+}
+page:pictured article		{ rect 0 58 364 268 }
+button.back:twin			{ omit 0 }		// the bar's BACK, as on every page
+
+// a pop-up and a dialog: the dimmed screen and the theme's panel
+screen.popup, screen.dialog {
+	rect 0 0 640 480 ; fullscreen 0 ; style WINDOW_STYLE_EMPTY ; border 0 ; background none ;
+	focusPlate "ui/mvtheme/plate" ; focuscolor LIGHT ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_380x132" rect 130 174 380 132 }
+}
+// one that is a screen of its own (Quit): over the theme's backdrop
+screen.dialog:alone {
+	fullscreen 1 ;
+	decor { image "ui/mvtheme/bg" rect 0 0 640 480 }
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_380x132" rect 130 174 380 132 }
+}
+screen.popup header, screen.dialog header	{ rect 156 186 340 20 }
+screen.popup body, screen.dialog body		{ rect 156 218 400 50 ; rowHeight 12 ; gap 2 ; padding 0 }
+screen.popup actions, screen.dialog actions	{ rect 156 278 337 17 ; gap 6 ; align right }
+
+// ---- text ----------------------------------------------------------------------------------------
+
+text.title			{ font 3 ; textscale 1.05 ; textalign ITEM_ALIGN_LEFT ; textaligny 0 ; forecolor LIGHT ; style WINDOW_STYLE_EMPTY ; background none }
+text.heading		{ font 2 ; textscale 0.42 ; textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textaligny 0 ; forecolor BLUE ; height 14 }
+text				{ font 2 ; textscale 0.58 ; forecolor G1 }
+screen.popup text, screen.dialog text	{ textalign ITEM_ALIGN_LEFT ; forecolor G1 ; height 12 }
+screen.popup text.title, screen.dialog text.title	{ font 3 ; textscale 0.8 ; textalign ITEM_ALIGN_LEFT ; forecolor LIGHT ; height 20 }
+// the credits: small blue headings over light lines, a gap before each heading
+section.credits text.heading	{ textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textscale 0.45 ; forecolor BLUE ; height 26 ; textaligny 13 }
+section.credits text	{ textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textscale 0.6 ; forecolor LIGHT ; height 13 }
+// the theme's own credits (a screen's about shows them)
+about {
+	heading "ZERO COMPANY STYLE" ;
+	line "Menu design, fonts and interface art are taken from Star Wars Zero Company" ;
+	line "by Bit Reactor and Respawn Entertainment, read from your own installed copy"
+}
+
+// ---- controls ------------------------------------------------------------------------------------
+
+tab					{ font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textaligny 2.5 ; forecolor G1 ; style WINDOW_STYLE_EMPTY ; plate "ui/mvtheme/tab_off" ; focusPlate "ui/mvtheme/tab_hover" }
+tab:selected		{ forecolor DARK ; plate "ui/mvtheme/tab_on" ; decoration }
+subtabs tab			{ textscale 0.48 ; textaligny 1.5 ; plate none ; focusPlate "ui/mvtheme/plate" }
+subtabs tab:selected	{ forecolor LIGHT ; plate none ; decoration }
+
+// buttons: a hairline frame round the label
+button				{ font 2 ; textscale 0.55 ; textalign ITEM_ALIGN_CENTER ; textaligny 3.5 ; forecolor G1 ; style WINDOW_STYLE_FILLED ; backcolor CLEAR ; border WINDOW_BORDER_FULL ; bordersize 1 ; bordercolor 0.624 0.655 0.667 0.5 ; focusPlate "ui/mvtheme/plate" ; height 18 ; width 120 }
+actions button		{ textaligny 1.55 ; bordercolor FRAME ; width 66.8 }
+button.back			{ pin start ; border 0 ; width 32 }
+button.apply		{ forecolor YELLOW ; width 94.8 }
+// DEFAULTS last in the bar (default has it join the tabs)
+actions button		{ join none }
+actions button.danger	{ pin end }
+screen.page actions button.primary	{ rect none }	// in the bar, at its end (default puts it under the body)
+nav button			{ width 45 ; textscale 0.42 ; textaligny 1 ; border 0 ; style WINDOW_STYLE_EMPTY ; forecolor G1 }
+nav button:selected	{ forecolor LIGHT }
+nav button.danger	{ rect none }
+body button			{ textscale 0.55 }
+buttons button		{ width 0 }
+screen.popup actions button, screen.dialog actions button	{ width 60 ; textscale 0.58 ; textaligny 2.28 ; bordercolor FRAME }
+
+// a setting: its label at the left, its value from rowValueX on
+row, toggle, choice, segmented, dropdown, slider, edit, number, bind, custom {
+	font 2 ; textscale 0.58 ; textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textaligny 2.5 ; forecolor G1 ;
+	outlinecolor YELLOW ; focusPlate "ui/mvtheme/plate"
+}
+// a form is laid out as any page (default indents it and narrows its pictures, as JK2's Player page)
+page.form					{ indent 0 }
+page.form section custom	{ width 0 }
+
+// lists: framed, dark
+list				{ style WINDOW_STYLE_FILLED ; border WINDOW_BORDER_FULL ; bordersize 1 ; bordercolor 0.624 0.655 0.667 0.35 ; backcolor 0.012 0.051 0.106 0.45 ;
+					  outlinecolor 0.624 0.655 0.667 0.28 ; forecolor LIGHT ; font 2 ; textscale 0.55 ; height 270 }
+screen.page list	{ height 324 }		// one a screen has to itself: down to the bar
+screen.page page list	{ height 270 }
+columns				{ direction across ; gap 20 }
+
+// the character grid down the page, the chosen character in the help panel's place with its buttons
+custom.grid			{ width 0 ; height 212 ; special 0 ; backcolor 0.012 0.051 0.106 0.55 ; bordercolor 0.624 0.655 0.667 0.35 }	// the tiles: dark, a hairline round each, the chosen one yellow (outlinecolor)
+custom.preview		{ region help ; rect 0 0 213 306 }	// (the character starts under the page's longest help: ui_charselect.c)
+buttons.character	{ region help ; rect 25 310 162 18 ; gap 6 }
+custom.status		{ region actions ; rect 101 4 0 0 ; textalign ITEM_ALIGN_LEFT ; textaligny 0 ; textscale 0.55 ; forecolor YELLOW }
+
+// ---- the server browser (Join), the launcher (Host) and their pop-ups ----------------------------
+
+// the page's art without the help panel's edge (no help panel: a control's help is one small line over
+// the bar); every part in the theme's place on the whole screen
+screen.browser, screen.launcher {
+	rowValueX 78 ; descX 53 ; descY 421 ; descScale 0.45 ; desccolor BLUE ; descAlignment ITEM_ALIGN_LEFT ;
+	decor { image "ui/mvtheme/bg" rect 0 0 640 480 }
+	decor { rect 53 17 300 10 text "JEDI KNIGHT II" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 53 80 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 53 432 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { image "ui/mvtheme/keycap" rect 53 442 15 11 }
+	decor { rect 53 442 15 11 text "ESC" font 2 textscale 0.34 textalign ITEM_ALIGN_CENTER textalignx 7.5 textaligny 2.2 forecolor G1 }
+}
+screen.launcher			{ rowValueX 112 ; descY 423 }
+screen.browser header, screen.launcher header	{ rect 53 26 400 30 }
+screen.browser body, screen.launcher body	{ rect 0 0 640 480 ; gap 2 }	// (every part placed in it by its own rect)
+screen.launcher body	{ gap 1 }
+screen.browser actions, screen.launcher actions	{ rect 72 439 535 17 ; gap 6 ; align right }
+screen.browser actions button, screen.launcher actions button	{ textstyle 0 }
+screen.browser actions button.fetch, screen.browser actions button.refresh	{ rect none }
+screen.browser actions button.fetch		{ width 89.2 }
+screen.browser actions button.refresh	{ width 78 }
+screen.browser actions button.primary	{ width 44.4 ; forecolor LIGHT ; bordercolor 0.624 0.655 0.667 0.95 }
+screen.launcher actions button.primary	{ width 50 ; forecolor LIGHT ; bordercolor 0.624 0.655 0.667 0.95 }
+// what the list shows: three columns of two over the list
+section.source, section.view	{ rect none }
+section.source custom, section.view toggle, section.view choice	{ height 16 ; textscale 0.55 ; textalignx 8 ; textaligny 3 }
+custom[netsource]		{ rect 53 92 180 16 }
+custom[gametypefilter]	{ rect 53 110 180 16 }
+custom[netfilter]		{ rect 240 92 180 16 }
+choice[botfilter]		{ rect 240 110 180 16 }
+toggle[viewEmpty]		{ rect 427 92 180 16 }
+toggle[viewFull]		{ rect 427 110 180 16 }
+// the heads, small, over the list's columns; Ver over the game version's icon (drawn there by the engine)
+buttons.sort			{ rect 55 134 550 13 ; gap 2 }
+buttons.sort button {
+	height 13 ; font 2 ; textscale 0.45 ; textalign ITEM_ALIGN_LEFT ; textalignx 2 ; textaligny 2 ; forecolor BLUE ;
+	style WINDOW_STYLE_EMPTY ; background none ; border 0
+}
+buttons.sort button[server]		{ width 242 }
+buttons.sort button[map]		{ width 109 }
+buttons.sort button[Players]	{ width 52 }
+buttons.sort button[Type]		{ width 95 }
+buttons.sort button[Ping]		{ width 44 }
+section.servers	{ decor { rect 536 134 26 13 text "Ver" font 2 textscale 0.45 textaligny 2 forecolor BLUE } }
+list.servers	{ rect 53 148 554 252 ; elementheight 16 ; textscale 0.5 ; columns 5 2 40 40 246 40 18 357 5 8 411 20 10 508 20 8 }
+// when the list was refreshed: in the bar, right of BACK
+custom.updated	{ region actions ; rect 63 5 190 12 ; textscale 0.42 ; textalignx 2 ; textaligny 0 ; forecolor BLUE }
+buttons.tools			{ rect 161 404 446 15 ; gap 4 ; align right }
+buttons.tools button	{ width 86 ; height 15 ; textscale 0.5 ; textaligny 2.5 ; bordercolor 0.624 0.655 0.667 0.4 }
+
+// Host: the map at the left (its picture framed, the list under it), the game and its rules in a column,
+// the players' slots at the right
+section.game custom, section.game edit	{ rect none }
+section.game			{ rect 235 92 212 31 }
+section.map				{ decor { rect 81 93 114 114 style WINDOW_STYLE_FILLED backcolor 0.012 0.051 0.106 0.5 border 1 bordersize 1 bordercolor 0.624 0.655 0.667 0.4 } }
+section.map custom.picture	{ rect 82 94 112 112 ; border 0 ; textalignx 0 ; textaligny 0 }	// (an owner draw is moved by its text offsets)
+list.maps				{ rect 53 212 170 208 ; elementheight 15 ; textscale 0.5 ; textstyle 0 ; textalign 0 ; textaligny 0 ; forecolor LIGHT ; columns 1 2 160 25 }
+section.rules			{ rect 235 123 212 300 ; decor { } }
+screen.launcher section toggle, screen.launcher section choice, screen.launcher section number, screen.launcher section edit,
+screen.launcher section custom, screen.launcher section button {
+	height 14.5 ; font 2 ; textscale 0.52 ; textalign ITEM_ALIGN_LEFT ; textalignx 6 ; textaligny 2.2 ; forecolor G1 ;
+	style WINDOW_STYLE_EMPTY ; border 0 ; focusPlate "ui/mvtheme/plate"
+}
+section.rules custom[forcemastery]	{ textalignx 6 }
+section.rules edit[password]		{ textalignx 6 }
+section.players			{ rect 459 92 148 330 ; decor { } }
+section.players text.heading	{ omit 0 ; height 12 ; textalignx 0 }
+section.players custom	{ textalign ITEM_ALIGN_RIGHT ; textalignx 14 ; valueX 22 ; textscale 0.5 }
+section.players custom.skill	{ rect none ; textalign ITEM_ALIGN_LEFT ; textalignx 0 ; valueX 44 }
+
+// pop-ups of these: the theme's panel, the size of what is in it
+screen.popup {
+	rowValueX 0 ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_430x240" rect 105 120 430 240 }
+}
+screen.popup header		{ rect 131 132 390 20 }
+screen.popup body		{ rect 131 160 370 160 ; rowHeight 15 ; gap 2 }
+screen.popup actions	{ rect 121 333 398 17 ; gap 6 ; align right }
+screen.popup actions button	{ width 60 }
+screen.popup actions button.close	{ pin end }
+screen.popup toggle, screen.popup number	{ height 15 ; textscale 0.55 ; textalignx 8 ; textaligny 2.5 }
+screen.popup:listed {
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_430x340" rect 105 70 430 340 }
+}
+screen.popup:listed header		{ rect 131 82 390 20 }
+screen.popup:listed body		{ rect 131 108 388 262 ; gap 6 }
+screen.popup:listed actions		{ rect 121 383 398 17 }
+screen.popup:listed actions button	{ width 60.8 ; textscale 0.58 ; textaligny 2.28 }
+screen.popup:listed actions button.close	{ width 60 }
+screen.popup:listed actions button.primary	{ width 49.2 }
+screen.popup actions button.refresh	{ width 96 }
+screen.popup:listed edit {
+	height 18 ; width 0 ; pin start ; textscale 0.58 ; textalign ITEM_ALIGN_LEFT ; textalignx 0 ; textaligny 4 ; valueX 70 ; forecolor G1 ;
+	style WINDOW_STYLE_EMPTY ; border 0 ;
+	decor { rect 64 0 324 18 style WINDOW_STYLE_FILLED backcolor 0 0 0 0 border 1 bordersize 1 bordercolor 0.624 0.655 0.667 0.5 }
+}
+screen.popup list	{ textscale 0.5 ; backcolor 0.012 0.051 0.106 0.45 ; bordercolor 0.624 0.655 0.667 0.35 }
+list.status			{ height 262 }
+list.found			{ height 86 ; textscale 0.5 ; textaligny 0 ; outlinecolor 0.624 0.655 0.667 0.28 }
+list[playerServerInfo]	{ height 142 ; backcolor 0.012 0.051 0.106 0.45 }
+screen.prompt {
+	rect 0 0 640 480 ; fullscreen 0 ; rowValueX 0 ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_340x126" rect 150 177 340 126 }
+}
+screen.prompt header	{ rect 176 189 300 20 }
+screen.prompt body		{ rect 176 217 290 50 ; rowHeight 12 ; gap 4 }
+screen.prompt actions	{ rect 166 276 308 17 ; gap 6 ; align right }
+screen.prompt actions button	{ width 60 ; textscale 0.58 ; textaligny 2.28 ; bordercolor FRAME ; textstyle 0 }
+screen.prompt actions button.back	{ pin end ; border WINDOW_BORDER_FULL ; width 60 }	// Cancel: framed, after Done
+screen.prompt text		{ height 12 ; textscale 0.55 ; textalign ITEM_ALIGN_LEFT ; forecolor G1 }
+screen.prompt text.title	{ font 3 ; textscale 0.8 ; textalign ITEM_ALIGN_LEFT ; textaligny 0 ; forecolor LIGHT ; height 20 ; style WINDOW_STYLE_EMPTY ; background none }
+screen.prompt edit {
+	height 18 ; textscale 0.58 ; textalign ITEM_ALIGN_LEFT ; textalignx 6 ; textaligny 4 ; forecolor LIGHT ;
+	backcolor 0.012 0.051 0.106 0.5 ; border 1 ; bordersize 1 ; bordercolor 0.624 0.655 0.667 0.5
+}
+screen.prompt edit[passwordEntry]	{ rect 0 2 268 20 ; textalignx 6 ; textaligny 4 }
+
+// ---- in game -------------------------------------------------------------------------------------
+
+// the menu: the game dimmed, the theme's panel down the left with PAUSED and the server's name over a list
+// of the entries in the theme's order and words, the entry's help under the list, the music player along
+// the bottom; the pages it opens over it take every click
+screen.pause {
+	rect 0 0 640 480 ; fullscreen 0 ; background none ; style WINDOW_STYLE_EMPTY ; hints 1 ; descScale 0.5 ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.35 }
+	decor { rect 0 0 236 480 style WINDOW_STYLE_FILLED backcolor 0.012 0.051 0.106 0.9 }
+	decor { rect 22.7 0 0.7 480 style WINDOW_STYLE_FILLED backcolor 0.624 0.655 0.667 0.35 }
+	decor { rect 236 0 0.6 480 style WINDOW_STYLE_FILLED backcolor 0.624 0.655 0.667 0.3 }
+	decor { rect 53 70 170 10 text "JEDI KNIGHT II" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 53 79 170 30 text "PAUSED" font 3 textscale 1.05 forecolor LIGHT }
+	decor { rect 53 106 176 12 cvar "ui_about_hostname" font 2 textscale 0.5 forecolor G1 }
+	decor { rect 53 122 170 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+}
+screen.pause nav		{ rect 53 134 170 220 ; direction down ; gap 3 ; align left ; decor { } }
+screen.pause nav button {
+	height 17 ; font 2 ; textscale 0.6 ; textalign ITEM_ALIGN_LEFT ; textalignx 18 ; textaligny 2.1 ; textstyle 0 ;
+	style WINDOW_STYLE_EMPTY ; border 0 ; forecolor G1 ;
+	decor { image "ui/mvtheme/pill" rect 6 7.6 4 1.8 }
+}
+screen.pause help		{ rect 53 366 170 60 ; padding 0 }
+screen.pause button[resume]		{ order 1 ; label "RESUME" }
+screen.pause button[join]		{ order 2 ; label "JOIN GAME" }
+screen.pause button[player]		{ order 3 ; label "CHARACTER" }
+screen.pause button[aiPadawans]	{ order 4 ; label "AI PADAWANS" ; textscale 0.6 ; textaligny 2.1 }
+screen.pause button[setup]		{ order 5 ; label "SETTINGS" }
+screen.pause button[controls]	{ order 6 ; label "CONTROLS" }
+screen.pause button[callvote]	{ order 7 ; label "CALL VOTE" }
+screen.pause button[vote]		{ order 8 ; label "VOTE" }
+screen.pause button[addBot]		{ order 9 ; label "ADD BOT" }
+screen.pause button[about]		{ order 10 ; label "SERVER INFO" }
+screen.pause button[leave]		{ order 11 ; label "LEAVE GAME" }
+// a page over it: over the whole screen, taking every click and the mouse, the menu not showing through
+screen.page:ingame		{ popup 1 ; covers 1 }
+
+// a box: the theme's dialog in the middle of the dimmed screen, the size of what is in it (a question
+// the theme's 380 by 132 one); its title, its text, its buttons along the bottom, Cancel last
+screen.box {
+	rect 0 0 640 480 ; fullscreen 0 ; style WINDOW_STYLE_EMPTY ; border 0 ; background none ; hints 1 ; popup 1 ;
+	focusPlate "ui/mvtheme/plate" ; focuscolor LIGHT ; disablecolor 0.192 0.204 0.231 1 ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_380x132" rect 130 174 380 132 }
+}
+screen.box header		{ rect 156 186 340 20 }
+screen.box body			{ rect 156 218 330 50 ; rowHeight 12 ; gap 2 ; padding 0 }
+screen.box actions		{ rect 156 278 337 17 ; direction across ; gap 6 ; align right }
+screen.box text.title	{ omit 0 ; font 3 ; textscale 0.8 ; textalign ITEM_ALIGN_LEFT ; textaligny 0 ; forecolor LIGHT ; height 20 ; style WINDOW_STYLE_EMPTY ; background none }
+screen.box text			{ height 12 ; font 2 ; textscale 0.55 ; textalign ITEM_ALIGN_LEFT ; textaligny 0 ; forecolor G1 }
+screen.box actions button {
+	width 60.8 ; height 17 ; font 2 ; textscale 0.58 ; textalign ITEM_ALIGN_CENTER ; textaligny 2.28 ; forecolor G1 ;
+	style WINDOW_STYLE_FILLED ; backcolor CLEAR ; border WINDOW_BORDER_FULL ; bordersize 1 ; bordercolor FRAME
+}
+screen.box actions button.back	{ pin end }
+screen.box actions button[leave_main], screen.box actions button[leave_restart], screen.box actions button[leave_quit],
+screen.box actions button[bot_add]	{ width 96 }
+screen.box body button {
+	height 17 ; font 2 ; textscale 0.6 ; textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textaligny 3 ; forecolor G1 ;
+	style WINDOW_STYLE_EMPTY ; border 0 ; rect none
+}
+screen.box custom		{ height 17 ; textscale 0.6 ; textaligny 3 }
+screen.box edit, screen.box choice {
+	rect none ; height 15 ; maxPaintChars 60 ; font 2 ; textscale 0.58 ; textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textaligny 2.5 ;
+	forecolor G1 ; style WINDOW_STYLE_EMPTY ; background none
+}
+screen.box edit[about_version]	{ textscale 0.45 }
+screen[ingame_join] {
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_300x156" rect 170 162 300 156 }
+}
+screen[ingame_join] header		{ rect 196 174 260 20 }
+screen[ingame_join] body		{ rect 196 202 200 80 ; rowHeight 17 ; gap 3 }
+screen[ingame_join] actions		{ rect 196 290 257 17 }
+screen[ingame_vote] {
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_300x104" rect 170 188 300 104 }
+}
+screen[ingame_vote] header		{ rect 196 200 260 20 }
+screen[ingame_vote] body		{ rect 196 232 240 12 }
+screen[ingame_vote] actions		{ rect 196 264 257 17 }
+screen[ingame_addbot] {
+	rowValueX 110 ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_360x138" rect 140 171 360 138 }
+}
+screen[ingame_addbot] header	{ rect 166 183 320 20 }
+screen[ingame_addbot] body		{ rect 166 211 300 60 ; rowHeight 17 ; gap 3 }
+screen[ingame_addbot] actions	{ rect 166 281 317 17 }
+screen[ingame_about] {
+	rowValueX 140 ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_440x250" rect 100 115 440 250 }
+}
+screen[ingame_about] header		{ rect 126 127 400 20 }
+screen[ingame_about] body		{ rect 126 155 388 170 ; rowHeight 15 ; gap 2 }
+screen[ingame_about] actions	{ rect 126 337 397 17 }
+screen[ingame_leave] {
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_470x112" rect 85 184 470 112 }
+}
+screen[ingame_leave] header		{ rect 111 196 430 20 }
+screen[ingame_leave] body		{ rect 111 228 420 12 }
+screen[ingame_leave] actions	{ rect 111 268 427 17 }
+
+// JK2's small boxes (the model's dialogs.txt): leaving the video tabs with changes, APPLY first; the driver's
+// details in a tall panel; an error over the theme's backdrop, EXIT back to the main menu
+screen[videowarningMenu] button[vidwarn_yes]	{ order -1 }
+screen[videodriverMenu] {
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_470x340" rect 85 70 470 340 }
+}
+screen[videodriverMenu] header		{ rect 111 82 430 20 }
+screen[videodriverMenu] body		{ rect 111 110 430 262 }
+screen[videodriverMenu] custom		{ height 262 ; font 1 ; textscale 0.5 ; textalign ITEM_ALIGN_LEFT ; textalignx 0 ; textaligny 0 ; forecolor G1 }
+screen[videodriverMenu] actions		{ rect 111 383 428 17 }
+screen[error_popmenu] {
+	decor { image "ui/mvtheme/bg" rect 0 0 640 480 }
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.031 0.035 0.039 0.62 }
+	decor { image "ui/mvtheme/dlg_460x220" rect 90 130 460 220 }
+}
+screen[error_popmenu] header		{ rect 116 142 420 20 }
+screen[error_popmenu] body			{ rect 116 172 408 130 }
+screen[error_popmenu] text[errorinfo]	{ height 130 ; font 1 ; textscale 0.55 ; textalign ITEM_ALIGN_LEFT ; textalignx 0 ; forecolor LIGHT ; autowrapped }
+screen[error_popmenu] actions		{ rect 116 323 418 17 }
+screen[error_popmenu] button[exit]	{ label @MENUS0_EXIT }
+screen[videodriverMenu] actions button, screen[error_popmenu] actions button {
+	pin end ; width 60 ; height 17 ; border WINDOW_BORDER_FULL ; bordersize 1 ; bordercolor FRAME
+}
+
+// the player: SETTINGS, Setup's pages the tab row; the profile, name and colours, the lightsaber's colour and
+// the character grid down the left; the Force at the right over the chosen character, CUSTOMIZE and DELETE under
+// it; back into the game along the bar, the apply last. No help panel (the Force has its place): a control's
+// help one small line over the bar
+screen[ingame_player] {
+	descX 53 ; descY 422 ; descScale 0.45 ; desccolor BLUE ; descAlignment ITEM_ALIGN_LEFT ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.012 0.051 0.106 0.93 }
+	decor { rect 22.7 0 0.7 480 style WINDOW_STYLE_FILLED backcolor 0.624 0.655 0.667 0.35 }
+	decor { rect 53 17 300 10 text "JEDI KNIGHT II" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 53 80 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 61 203 302 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 376 92 0.6 150 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 388 102 211 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 53 432 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { image "ui/mvtheme/keycap" rect 53 442 15 11 }
+	decor { rect 53 442 15 11 text "ESC" font 2 textscale 0.34 textalign ITEM_ALIGN_CENTER textalignx 7.5 textaligny 2.2 forecolor G1 }
+}
+screen[ingame_player], screen[ingame_playerforce]	{ rowValueX 120 }
+screen[ingame_player] text.title	{ label "CHARACTER" }	// (as the pause menu names it: no row of Setup's pages over it now)
+screen[ingame_player] help			{ rect none }
+screen[ingame_player] custom[setcolor], screen[ingame_player] custom[setcolor_team],
+screen[ingame_player] section[saber], screen[ingame_player] text[effectentry], screen[ingame_player] custom[rankdisplay], screen[ingame_player] custom[setside],
+screen[ingame_player] custom[setpoints], screen[ingame_player] custom[jedinonjedi]	{ rect none }
+screen[ingame_player] custom[effectfield], screen[ingame_player] custom[effectfield_team]	{ rect 6 70 306 20 ; textalignx 0 }
+screen[ingame_player] text[effectentry]		{ textscale 0.58 ; forecolor G1 ; textaligny 2.5 }	// a row's label, as the theme's own page had it
+screen[ingame_player] image[stunbaton]		{ rect 280 56 34 34 }
+screen[ingame_player] section[saber] text	{ textalignx 8 ; textaligny 0 ; text2aligny 13 }
+screen[ingame_player] text[nosaber_stun]	{ rect 0 57 318 12 }
+screen[ingame_player] text[nosaber_attack]	{ rect 0 71 318 12 }
+screen[ingame_player] section[character]	{ rect 0 101 318 230 }
+screen[ingame_player] section[character] text.heading	{ label "CHARACTER" }
+screen[ingame_player] custom[headlist]		{ rect 8 16 302 212 ; textalignx 0 ; textaligny 0 }	// (an owner draw is moved by its text offsets)
+screen[ingame_player] custom.preview		{ region body ; rect 335 117 219 189 }
+screen[ingame_player] buttons.character		{ region body ; rect 363 310 162 18 ; gap 6 }
+screen[ingame_player] section.force			{ rect 327 0 227 100 }
+screen[ingame_player] section.force text.heading	{ rect none ; style WINDOW_STYLE_EMPTY ; background none }
+screen[ingame_player] text[forcetitle]		{ label "THE FORCE" }
+screen[ingame_player] section.force custom	{ valueX 120 }
+screen[ingame_player] section.force text	{ textscale 0.45 ; textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textaligny 3 }
+screen[ingame_player] button[configforcebutton]	{ rect 8 93 219 18 }
+screen[ingame_player] actions				{ gap 6 }
+screen[ingame_player] actions button		{ width 86 }
+screen[ingame_player] button.back			{ width 32 }
+screen[ingame_player] button[applycurrent], screen[ingame_player] button[applyjoin], screen[ingame_player] button[applyred],
+screen[ingame_player] button[applyblue], screen[ingame_player] button[applyspectate]	{ rect none }	// (in the strip, not JK2's places)
+screen[ingame_player] button[applyred]		{ order 1 }
+screen[ingame_player] button[applyblue]		{ order 2 }
+screen[ingame_player] button[applyspectate]	{ order 3 }
+screen[ingame_player] button[applycurrent]	{ order 4 }
+
+// the Force powers: rank, side and points at the top left (a thin bar of the side's colour by the side), the
+// templates under them; the powers right of a hairline, the help over them; values in the old page's column
+screen[ingame_playerforce] {
+	descX 53 ; descY 422 ; descScale 0.45 ; desccolor BLUE ; descAlignment ITEM_ALIGN_LEFT ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.012 0.051 0.106 0.93 }
+	decor { rect 22.7 0 0.7 480 style WINDOW_STYLE_FILLED backcolor 0.624 0.655 0.667 0.35 }
+	decor { rect 53 17 300 10 text "SETTINGS / PLAYER" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 53 80 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 61 165 302 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 388 92 0.6 302 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 53 432 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { image "ui/mvtheme/keycap" rect 53 442 15 11 }
+	decor { rect 53 442 15 11 text "ESC" font 2 textscale 0.34 textalign ITEM_ALIGN_CENTER textalignx 7.5 textaligny 2.2 forecolor G1 }
+}
+screen[ingame_playerforce] text.title	{ label "FORCE POWERS" }
+screen[ingame_playerforce] help			{ rect none }
+screen[ingame_playerforce] custom[siderank], screen[ingame_playerforce] custom[setside], screen[ingame_playerforce] custom[forcepoints]	{ rect none }
+screen[ingame_playerforce] text[force_help]	{ rect 343 0 211 24 ; textalign ITEM_ALIGN_LEFT ; textalignx 0 ; textaligny 0 ; textscale 0.45 ; forecolor BLUE }
+screen[ingame_playerforce] image[side_light], screen[ingame_playerforce] image[side_dark]	{ rect -6 18 2 16 ; style WINDOW_STYLE_FILLED ; background none }
+screen[ingame_playerforce] image[side_light]	{ backcolor 0.55 0.75 0.95 0.9 }
+screen[ingame_playerforce] image[side_dark]		{ backcolor 0.9 0.3 0.25 0.9 }
+screen[ingame_playerforce] section[templates]	{ rect 0 63 318 300 }
+screen[ingame_playerforce] section[templates] text.heading	{ label "FORCE TEMPLATES" }
+screen[ingame_playerforce] list[fcflist]		{ rect 8 15 302 126 ; textstyle 0 }
+screen[ingame_playerforce] edit[namefield]		{ rect 0 149 318 16 }
+screen[ingame_playerforce] button[templatesave]	{ rect 8 173 150 18 }
+screen[ingame_playerforce] text[forcefixedother]	{ rect 8 201 302 36 ; textalign ITEM_ALIGN_LEFT ; textalignx 0 ; textaligny 0 ; textscale 0.45 ; forecolor YELLOW }
+screen[ingame_playerforce] section[powers]		{ rect 296 34 258 300 }
+screen[ingame_playerforce] text[forceranktitle], screen[ingame_playerforce] text[forceranklevels]	{ textscale 0.45 ; textaligny -5 ; forecolor BLUE }
+screen[ingame_playerforce] section[powers] custom	{ textalign ITEM_ALIGN_RIGHT ; textalignx 110 ; textaligny -6 ; textscale 0.65 ; valueX 115 }	// (the stars too go by textaligny)
+screen[ingame_playerforce] text[nosaber_1], screen[ingame_playerforce] text[nosaber_2]	{ textscale 0.5 ; textaligny 2 ; forecolor 0.5 0.5 0.5 1 }
+screen[ingame_playerforce] actions button.primary	{ width 120 }
+
+// calling a vote: CALL VOTE, the kinds a plain list down the left, a kind's votes right of a hairline (plain
+// lines, as the theme's own page had them), OK framed under a list
+screen[ingame_callvote] {
+	descX 53 ; descY 422 ; descScale 0.45 ; desccolor BLUE ; descAlignment ITEM_ALIGN_LEFT ;
+	decor { rect 0 0 640 480 style WINDOW_STYLE_FILLED backcolor 0.012 0.051 0.106 0.93 }
+	decor { rect 22.7 0 0.7 480 style WINDOW_STYLE_FILLED backcolor 0.624 0.655 0.667 0.35 }
+	decor { rect 53 17 300 10 text "JEDI KNIGHT II" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 53 80 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 213 92 0.6 328 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 53 432 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { image "ui/mvtheme/keycap" rect 53 442 15 11 }
+	decor { rect 53 442 15 11 text "ESC" font 2 textscale 0.34 textalign ITEM_ALIGN_CENTER textalignx 7.5 textaligny 2.2 forecolor G1 }
+}
+screen[ingame_callvote] text.title	{ label "CALL VOTE" }
+screen[ingame_callvote] help		{ rect none }
+screen[ingame_callvote] tabs		{ rect 53 92 150 70 ; direction down ; tabSize 16 ; gap 2 }
+screen[ingame_callvote] tab {
+	textscale 0.55 ; textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textaligny 3.25 ; plate none ; focusPlate "ui/mvtheme/plate"
+}
+screen[ingame_callvote] tab:selected	{ forecolor LIGHT ; plate none }
+screen[ingame_callvote] body		{ rect 223 92 384 328 ; rowHeight 16 ; gap 2 }
+screen[ingame_callvote] body button	{ width 300 ; height 16 ; textalign ITEM_ALIGN_LEFT ; textalignx 8 ; textaligny 2.5 ; style WINDOW_STYLE_EMPTY ; border 0 }
+screen[ingame_callvote] button[restartmap], screen[ingame_callvote] button[nextmap], screen[ingame_callvote] button[dowarmup],
+screen[ingame_callvote] custom[votegametype], screen[ingame_callvote] custom[votemap]	{ rect none }
+screen[ingame_callvote] custom[votegametype], screen[ingame_callvote] custom[votemap]	{ width 300 }
+screen[ingame_callvote] text[kickhead]		{ rect 0 0 300 16 ; textalignx 8 ; textaligny 2.5 }
+screen[ingame_callvote] list[maplist], screen[ingame_callvote] list[playerlist]	{ rect 0 20 300 250 }
+screen[ingame_callvote] button[type_ok], screen[ingame_callvote] button[map_ok], screen[ingame_callvote] button[kick_ok]	{
+	rect 0 280 110 17 ; textalign ITEM_ALIGN_CENTER ; textalignx 0 ; style WINDOW_STYLE_FILLED ; border WINDOW_BORDER_FULL
+}
+
+// the engine's own pop-ups (role panel) in the theme's look: their parts (dialogPart) drawn as the theme's
+// panel, fitted to each (a w or h of 0 or less: its size plus it; a negative x or y: from the far edge)
+dialogStyle {
+	focusColor LIGHT ; disablecolor 0.192 0.204 0.231 1 ; outlinecolor 0.624 0.655 0.667 0.25 ; focusPlate "ui/mvtheme/plate" ;
+	decor { rect 0 0 640 480 dialogPart screen visible 1 style 1 backcolor 0.031 0.035 0.039 0.62 decoration }
+	decor { rect 0 0 0 0 dialogPart frame visible 1 style 1 backcolor 0.012 0.051 0.106 0.960784 border 1 bordersize 0.67 bordercolor 0.192 0.204 0.231 1 decoration }
+	decor { rect 0 0 0 1.78 dialogPart frame visible 1 style 1 backcolor 0.624 0.655 0.667 0.784314 decoration }
+	decor { rect 0 0 50 3.56 dialogPart frame visible 1 style 1 backcolor LIGHT decoration }
+	decor { rect 2 3.56 18 -7.11 dialogPart frame visible 1 style 3 background "ui/mvtheme/dlg_bracket" forecolor 1 1 1 1 decoration }
+	decor { rect 4.67 13.33 8.67 -26.67 dialogPart frame visible 1 style 3 background "ui/mvtheme/dlg_stripes" forecolor 1 1 1 1 dialogMaxH 42.67 decoration }
+	decor { rect 26 12 -40 20 dialogPart title visible 1 font 3 textscale 0.8 textalign 0 textalignx 0 textaligny 0 forecolor LIGHT decoration }
+	decor { rect 0 0 60 17 dialogPart button visible 1 font 2 textscale 0.58 textalign 1 textalignx 30 textaligny 2.28 forecolor G1 }
+	decor { rect 0 0 60 17 dialogPart buttonframe visible 1 style 1 backcolor CLEAR border 1 bordersize 1 bordercolor FRAME decoration }
+	decor { rect 0 0 0 0 dialogPart well visible 1 style 1 backcolor 0.012 0.051 0.106 0.45 border 1 bordersize 1 bordercolor 0.624 0.655 0.667 0.5 decoration }
+	decor { rect 0 0 0 0 dialogPart text visible 1 font 2 forecolor G1 decoration }
+}
+
+// the AI Padawans' screens (the engine's model, role panel) as the theme's pages: the backdrop, the title at the
+// top left, CUSTOM PADAWANS, MY PLAY DATA and PUBLIC as the page's tab strip, the content under the line and the
+// buttons in the bar along the bottom, BACK by the Esc key cap (dialogPage 1: the pop-up look's buttons and text,
+// with no frame). A panel's places are its own (ui/themes/default/panels.style), from the corner below.
+screen[ai_padawan_tab], screen[ai_padawan_training], screen[ai_padawan_public], screen[ai_padawan_page] {
+	rect 33 32 574 416 ; fullscreen 0 ; dialogPage 1 ; style WINDOW_STYLE_EMPTY ; border 0 ; background none ;
+	descX 53 ; descY 418 ; descScale 0.5 ; descColor G1 ; descAlignment ITEM_ALIGN_LEFT ;
+	decor { image "ui/mvtheme/bg" rect -33 -32 640 480 }
+	decor { rect 20 -15 300 10 text "JEDI KNIGHT II" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 20 48 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 20 400 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { image "ui/mvtheme/keycap" rect 20 410 15 11 }
+	decor { rect 20 410 15 11 text "ESC" font 2 textscale 0.34 textalign ITEM_ALIGN_CENTER textalignx 7.5 textaligny 2.2 forecolor G1 }
+}
+screen[ai_padawan_tab]:ingame, screen[ai_padawan_training]:ingame, screen[ai_padawan_public]:ingame, screen[ai_padawan_page]:ingame {
+	covers 1 ;
+	decor { rect -33 -32 640 480 style WINDOW_STYLE_FILLED backcolor 0.012 0.051 0.106 0.93 }
+	decor { rect -10.3 -32 0.7 480 style WINDOW_STYLE_FILLED backcolor 0.624 0.655 0.667 0.35 }
+	decor { rect 20 -15 300 10 text "JEDI KNIGHT II" font 2 textscale 0.42 forecolor BLUE }
+	decor { rect 20 48 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { rect 20 400 554 0.5 style WINDOW_STYLE_FILLED backcolor LINE }
+	decor { image "ui/mvtheme/keycap" rect 20 410 15 11 }
+	decor { rect 20 410 15 11 text "ESC" font 2 textscale 0.34 textalign ITEM_ALIGN_CENTER textalignx 7.5 textaligny 2.2 forecolor G1 }
+}
+screen[ai_padawan_tab] text[screenTitle], screen[ai_padawan_training] text[screenTitle], screen[ai_padawan_public] text[screenTitle], screen[ai_padawan_page] text[screenTitle]	{ rect 20 -6 400 30 ; dialogPart none ; style WINDOW_STYLE_EMPTY ; background none ; font 3 ; textscale 1.05 ; textalign ITEM_ALIGN_LEFT ; textalignx 0 ; textaligny 0 ; forecolor LIGHT }
+screen[ai_padawan_tab] button[backText], screen[ai_padawan_training] button[backText], screen[ai_padawan_public] button[backText], screen[ai_padawan_page] button[backText]	{ rect 39 407 44 17 ; dialogPart none ; style WINDOW_STYLE_EMPTY ; border 0 ; background none ; font 2 ; textscale 0.55 ; textalign ITEM_ALIGN_LEFT ; textalignx 0 ; textaligny 3.5 ; forecolor G1 }
+screen[ai_padawan_tab] button[backText]:focus, screen[ai_padawan_training] button[backText]:focus, screen[ai_padawan_public] button[backText]:focus, screen[ai_padawan_page] button[backText]:focus	{ decor { } }
+screen[ai_padawan_tab] image[tab_tab_well]	{ rect 20 30 182 15 ; dialogPart none ; style WINDOW_STYLE_SHADER ; background "ui/mvtheme/tab_on" ; forecolor 1 1 1 1 ; border 0 }
+screen[ai_padawan_tab] text[tab_tab]	{ rect 20 30 182 15 ; dialogPart none ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textalignx 91 ; textaligny 2.5 ; forecolor DARK }
+screen[ai_padawan_tab] image[tab_tab_line]	{ rect 0 0 0 0 ; backcolor CLEAR }
+screen[ai_padawan_tab] button[tab_training]	{ rect 206 30 182 15 ; dialogPart none ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textalignx 91 ; textaligny 2.5 ; forecolor G1 ; style WINDOW_STYLE_EMPTY ; border 0 ; decor { image "ui/mvtheme/tab_off" rect 0 0 182 15 under } }
+screen[ai_padawan_tab] button[tab_training]:focus	{ decor { image "ui/mvtheme/tab_hover" rect 0 0 182 15 under } }
+screen[ai_padawan_tab] button[tab_public]	{ rect 392 30 182 15 ; dialogPart none ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textalignx 91 ; textaligny 2.5 ; forecolor G1 ; style WINDOW_STYLE_EMPTY ; border 0 ; decor { image "ui/mvtheme/tab_off" rect 0 0 182 15 under } }
+screen[ai_padawan_tab] button[tab_public]:focus	{ decor { image "ui/mvtheme/tab_hover" rect 0 0 182 15 under } }
+screen[ai_padawan_tab] custom[cards]	{ rect 20 62 554 318 }
+screen[ai_padawan_tab] text[none]	{ rect 20 64 554 34 }
+screen[ai_padawan_tab] button[createText], screen[ai_padawan_tab] text[full]	{ rect 394 407 180 17 }
+screen[ai_padawan_training] button[tab_tab]	{ rect 20 30 182 15 ; dialogPart none ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textalignx 91 ; textaligny 2.5 ; forecolor G1 ; style WINDOW_STYLE_EMPTY ; border 0 ; decor { image "ui/mvtheme/tab_off" rect 0 0 182 15 under } }
+screen[ai_padawan_training] button[tab_tab]:focus	{ decor { image "ui/mvtheme/tab_hover" rect 0 0 182 15 under } }
+screen[ai_padawan_training] image[tab_training_well]	{ rect 206 30 182 15 ; dialogPart none ; style WINDOW_STYLE_SHADER ; background "ui/mvtheme/tab_on" ; forecolor 1 1 1 1 ; border 0 }
+screen[ai_padawan_training] text[tab_training]	{ rect 206 30 182 15 ; dialogPart none ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textalignx 91 ; textaligny 2.5 ; forecolor DARK }
+screen[ai_padawan_training] image[tab_training_line]	{ rect 0 0 0 0 ; backcolor CLEAR }
+screen[ai_padawan_training] button[tab_public]	{ rect 392 30 182 15 ; dialogPart none ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textalignx 91 ; textaligny 2.5 ; forecolor G1 ; style WINDOW_STYLE_EMPTY ; border 0 ; decor { image "ui/mvtheme/tab_off" rect 0 0 182 15 under } }
+screen[ai_padawan_training] button[tab_public]:focus	{ decor { image "ui/mvtheme/tab_hover" rect 0 0 182 15 under } }
+screen[ai_padawan_training] text[about]	{ rect 20 62 554 34 }
+screen[ai_padawan_training] text[sizes]	{ rect 20 96 554 34 }
+screen[ai_padawan_training] text[trainLine]	{ rect 20 130 554 34 }
+screen[ai_padawan_training] button[trainText]	{ rect 20 170 160 18 }
+screen[ai_padawan_training] button[networksText]	{ rect 190 170 160 18 }
+screen[ai_padawan_training] button[stopText]	{ rect 20 170 140 18 }
+screen[ai_padawan_training] button[downloadText]	{ rect 20 170 140 18 }
+screen[ai_padawan_training] button[processorText]	{ rect 20 170 140 18 }
+screen[ai_padawan_training] button[nvidiaText]	{ rect 166 170 160 18 }
+screen[ai_padawan_training] button[cancelText]	{ rect 360 170 140 18 }
+screen[ai_padawan_public] button[tab_tab]	{ rect 20 30 182 15 ; dialogPart none ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textalignx 91 ; textaligny 2.5 ; forecolor G1 ; style WINDOW_STYLE_EMPTY ; border 0 ; decor { image "ui/mvtheme/tab_off" rect 0 0 182 15 under } }
+screen[ai_padawan_public] button[tab_tab]:focus	{ decor { image "ui/mvtheme/tab_hover" rect 0 0 182 15 under } }
+screen[ai_padawan_public] button[tab_training]	{ rect 206 30 182 15 ; dialogPart none ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textalignx 91 ; textaligny 2.5 ; forecolor G1 ; style WINDOW_STYLE_EMPTY ; border 0 ; decor { image "ui/mvtheme/tab_off" rect 0 0 182 15 under } }
+screen[ai_padawan_public] button[tab_training]:focus	{ decor { image "ui/mvtheme/tab_hover" rect 0 0 182 15 under } }
+screen[ai_padawan_public] image[tab_public_well]	{ rect 392 30 182 15 ; dialogPart none ; style WINDOW_STYLE_SHADER ; background "ui/mvtheme/tab_on" ; forecolor 1 1 1 1 ; border 0 }
+screen[ai_padawan_public] text[tab_public]	{ rect 392 30 182 15 ; dialogPart none ; font 2 ; textscale 0.5 ; textalign ITEM_ALIGN_CENTER ; textalignx 91 ; textaligny 2.5 ; forecolor DARK }
+screen[ai_padawan_public] image[tab_public_line]	{ rect 0 0 0 0 ; backcolor CLEAR }
+screen[ai_padawan_public] button[refreshText]	{ rect 200 407 100 17 }
+screen[ai_padawan_public] button[keyText]	{ rect 306 407 100 17 }
+screen[ai_padawan_public] button[pruneText]	{ rect 412 407 162 17 }
+screen[ai_padawan_public] text[headRank]	{ rect 29.1 60 29.5 16 }
+screen[ai_padawan_public] text[headName]	{ rect 85.8 60 161.2 16 }
+screen[ai_padawan_public] text[headBonsai]	{ rect 251.6 60 127.1 16 }
+screen[ai_padawan_public] text[headSelf]	{ rect 383.3 60 95.4 16 }
+screen[ai_padawan_public] image[listWell]	{ rect 20 76 554 164 }
+screen[ai_padawan_public] text[listEmpty]	{ rect 29.1 82 533.6 16 }
+screen[ai_padawan_public] text[listOff]	{ rect 29.1 82 533.6 16 }
+screen[ai_padawan_public] image[row0Picked]	{ rect 21.1 78 551.7 20 }
+screen[ai_padawan_public] text[row0Rank]	{ rect 29.1 81 29.5 16 }
+screen[ai_padawan_public] custom[row0Picture]	{ rect 60.9 79 20.4 18 }
+screen[ai_padawan_public] text[row0Name]	{ rect 85.8 81 161.2 16 }
+screen[ai_padawan_public] text[row0Bonsai]	{ rect 251.6 81 127.1 16 }
+screen[ai_padawan_public] text[row0Self]	{ rect 383.3 81 95.4 16 }
+screen[ai_padawan_public] text[row0Note]	{ rect 483.2 81 88.5 16 }
+screen[ai_padawan_public] button[row0Pick]	{ rect 21.1 78 551.7 20 }
+screen[ai_padawan_public] image[row1Picked]	{ rect 21.1 98 551.7 20 }
+screen[ai_padawan_public] text[row1Rank]	{ rect 29.1 101 29.5 16 }
+screen[ai_padawan_public] custom[row1Picture]	{ rect 60.9 99 20.4 18 }
+screen[ai_padawan_public] text[row1Name]	{ rect 85.8 101 161.2 16 }
+screen[ai_padawan_public] text[row1Bonsai]	{ rect 251.6 101 127.1 16 }
+screen[ai_padawan_public] text[row1Self]	{ rect 383.3 101 95.4 16 }
+screen[ai_padawan_public] text[row1Note]	{ rect 483.2 101 88.5 16 }
+screen[ai_padawan_public] button[row1Pick]	{ rect 21.1 98 551.7 20 }
+screen[ai_padawan_public] image[row2Picked]	{ rect 21.1 118 551.7 20 }
+screen[ai_padawan_public] text[row2Rank]	{ rect 29.1 121 29.5 16 }
+screen[ai_padawan_public] custom[row2Picture]	{ rect 60.9 119 20.4 18 }
+screen[ai_padawan_public] text[row2Name]	{ rect 85.8 121 161.2 16 }
+screen[ai_padawan_public] text[row2Bonsai]	{ rect 251.6 121 127.1 16 }
+screen[ai_padawan_public] text[row2Self]	{ rect 383.3 121 95.4 16 }
+screen[ai_padawan_public] text[row2Note]	{ rect 483.2 121 88.5 16 }
+screen[ai_padawan_public] button[row2Pick]	{ rect 21.1 118 551.7 20 }
+screen[ai_padawan_public] image[row3Picked]	{ rect 21.1 138 551.7 20 }
+screen[ai_padawan_public] text[row3Rank]	{ rect 29.1 141 29.5 16 }
+screen[ai_padawan_public] custom[row3Picture]	{ rect 60.9 139 20.4 18 }
+screen[ai_padawan_public] text[row3Name]	{ rect 85.8 141 161.2 16 }
+screen[ai_padawan_public] text[row3Bonsai]	{ rect 251.6 141 127.1 16 }
+screen[ai_padawan_public] text[row3Self]	{ rect 383.3 141 95.4 16 }
+screen[ai_padawan_public] text[row3Note]	{ rect 483.2 141 88.5 16 }
+screen[ai_padawan_public] button[row3Pick]	{ rect 21.1 138 551.7 20 }
+screen[ai_padawan_public] image[row4Picked]	{ rect 21.1 158 551.7 20 }
+screen[ai_padawan_public] text[row4Rank]	{ rect 29.1 161 29.5 16 }
+screen[ai_padawan_public] custom[row4Picture]	{ rect 60.9 159 20.4 18 }
+screen[ai_padawan_public] text[row4Name]	{ rect 85.8 161 161.2 16 }
+screen[ai_padawan_public] text[row4Bonsai]	{ rect 251.6 161 127.1 16 }
+screen[ai_padawan_public] text[row4Self]	{ rect 383.3 161 95.4 16 }
+screen[ai_padawan_public] text[row4Note]	{ rect 483.2 161 88.5 16 }
+screen[ai_padawan_public] button[row4Pick]	{ rect 21.1 158 551.7 20 }
+screen[ai_padawan_public] image[row5Picked]	{ rect 21.1 178 551.7 20 }
+screen[ai_padawan_public] text[row5Rank]	{ rect 29.1 181 29.5 16 }
+screen[ai_padawan_public] custom[row5Picture]	{ rect 60.9 179 20.4 18 }
+screen[ai_padawan_public] text[row5Name]	{ rect 85.8 181 161.2 16 }
+screen[ai_padawan_public] text[row5Bonsai]	{ rect 251.6 181 127.1 16 }
+screen[ai_padawan_public] text[row5Self]	{ rect 383.3 181 95.4 16 }
+screen[ai_padawan_public] text[row5Note]	{ rect 483.2 181 88.5 16 }
+screen[ai_padawan_public] button[row5Pick]	{ rect 21.1 178 551.7 20 }
+screen[ai_padawan_public] image[row6Picked]	{ rect 21.1 198 551.7 20 }
+screen[ai_padawan_public] text[row6Rank]	{ rect 29.1 201 29.5 16 }
+screen[ai_padawan_public] custom[row6Picture]	{ rect 60.9 199 20.4 18 }
+screen[ai_padawan_public] text[row6Name]	{ rect 85.8 201 161.2 16 }
+screen[ai_padawan_public] text[row6Bonsai]	{ rect 251.6 201 127.1 16 }
+screen[ai_padawan_public] text[row6Self]	{ rect 383.3 201 95.4 16 }
+screen[ai_padawan_public] text[row6Note]	{ rect 483.2 201 88.5 16 }
+screen[ai_padawan_public] button[row6Pick]	{ rect 21.1 198 551.7 20 }
+screen[ai_padawan_public] image[row7Picked]	{ rect 21.1 218 551.7 20 }
+screen[ai_padawan_public] text[row7Rank]	{ rect 29.1 221 29.5 16 }
+screen[ai_padawan_public] custom[row7Picture]	{ rect 60.9 219 20.4 18 }
+screen[ai_padawan_public] text[row7Name]	{ rect 85.8 221 161.2 16 }
+screen[ai_padawan_public] text[row7Bonsai]	{ rect 251.6 221 127.1 16 }
+screen[ai_padawan_public] text[row7Self]	{ rect 383.3 221 95.4 16 }
+screen[ai_padawan_public] text[row7Note]	{ rect 483.2 221 88.5 16 }
+screen[ai_padawan_public] button[row7Pick]	{ rect 21.1 218 551.7 20 }
+screen[ai_padawan_public] button[sortText]	{ rect 20 248 170 18 }
+screen[ai_padawan_public] button[viewText]	{ rect 196 248 170 18 }
+screen[ai_padawan_public] button[upText]	{ rect 384 248 56 18 }
+screen[ai_padawan_public] button[downText]	{ rect 446 248 56 18 }
+screen[ai_padawan_public] button[getText]	{ rect 20 304 114 18 }
+screen[ai_padawan_public] button[updateText]	{ rect 20 304 114 18 }
+screen[ai_padawan_public] button[getWarnText]	{ rect 20 304 114 18 }
+screen[ai_padawan_public] button[updateWarnText]	{ rect 20 304 114 18 }
+screen[ai_padawan_public] button[spawnText]	{ rect 142 304 114 18 }
+screen[ai_padawan_public] button[removeText]	{ rect 264 304 114 18 }
+screen[ai_padawan_public] button[forgetText]	{ rect 386 304 114 18 }
+screen[ai_padawan_page] custom[picture]	{ rect 20 60 96 96 }
+screen[ai_padawan_page] text[name]	{ rect 128 60 446 22 }
+screen[ai_padawan_page] text[state]	{ rect 128 84 446 16 }
+screen[ai_padawan_page] text[stateBusy]	{ rect 128 84 446 16 }
+screen[ai_padawan_page] text[grade]	{ rect 128 104 446 14 }
+screen[ai_padawan_page] text[bonsai]	{ rect 128 118 446 14 }
+screen[ai_padawan_page] text[combat]	{ rect 128 132 446 14 }
+screen[ai_padawan_page] text[nav]	{ rect 128 146 446 14 }
+screen[ai_padawan_page] button[trainText]	{ rect 20 172 140 18 }
+screen[ai_padawan_page] button[practiceText]	{ rect 166 172 160 18 }
+screen[ai_padawan_page] button[navigationText]	{ rect 332 172 168 18 }
+screen[ai_padawan_page] text[retiredLine]	{ rect 20 174 554 16 }
+screen[ai_padawan_page] button[stopText]	{ rect 20 172 114 18 }
+screen[ai_padawan_page] button[takeoutText]	{ rect 20 172 114 18 }
+screen[ai_padawan_page] text[prog0]	{ rect 20 208 554 14 }
+screen[ai_padawan_page] text[prog1]	{ rect 20 222 554 14 }
+screen[ai_padawan_page] custom[liveTable]	{ rect 20 240 554 126 }
+screen[ai_padawan_page] choice[netPick]	{ rect 20 206 300 18 }
+screen[ai_padawan_page] text[levelsWhy]	{ rect 20 228 554 14 }
+screen[ai_padawan_page] custom[levelsTable]	{ rect 20 246 554 126 }
+screen[ai_padawan_page] custom[cmpTable]	{ rect 404 206 170 160 }
+screen[ai_padawan_page] text[askLine]	{ rect 20 208 554 34 }
+screen[ai_padawan_page] button[downloadText]	{ rect 20 252 140 18 }
+screen[ai_padawan_page] button[processorText]	{ rect 20 252 140 18 }
+screen[ai_padawan_page] button[nvidiaText]	{ rect 166 252 160 18 }
+screen[ai_padawan_page] button[askcancelText]	{ rect 360 252 140 18 }
+screen[ai_padawan_page] text[status]	{ rect 100 404 340 24 }
+screen[ai_padawan_page] button[deleteText]	{ rect 454 407 120 17 }
+
+// the AI Padawans' pop-ups: the way back at the bottom left, as on the theme's pages
+screen[ai_padawan_share] button[backText], screen[ai_padawan_owner] button[backText]	{ rect 20 260 130 28 }
+screen[ai_padawan_share] button[keyText]	{ rect 290 260 130 28 }
+screen[ai_padawans] button[backText], screen[ai_padawan_create] button[cancelText]	{ rect 40 376 140 30 }
+screen[ai_padawan_create] button[createText]	{ rect 380 376 140 30 }
+
+// the connecting screen's backdrop (the engine's model/connect.txt)
+screen[Connect]	{ background none ; decor { image "ui/mvtheme/bg" rect 0 0 640 480 } }
+
+// the character creator (the engine's model/creator.txt): as the theme's own menu had it
+#include "ui/themes/zerocompany/creator.style"

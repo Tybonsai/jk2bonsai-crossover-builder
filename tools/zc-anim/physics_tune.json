@@ -1,0 +1,146 @@
+{
+ "bob_coiled/hair": {
+  "depth": 1.707,
+  "folded": 0.1123,
+  "inside": 0.1037,
+  "reach": 0.5
+ },
+ "captainrex/legs": {
+  "depth": 1.747,
+  "folded": 0.057,
+  "inside": 0.1148,
+  "reach": 0.25
+ },
+ "clo002/legs": {
+  "depth": 1.726,
+  "folded": 0.1023,
+  "inside": 0.2524,
+  "reach": 0.5
+ },
+ "coi002/tors": {
+  "depth": 0.95,
+  "folded": 0.0532,
+  "inside": 0.136,
+  "reach": 0.5
+ },
+ "coi006/tors": {
+  "depth": 0.883,
+  "folded": 0.0765,
+  "inside": 0.0481,
+  "reach": 0.5
+ },
+ "double_buns_curly/hair": {
+  "depth": 0.632,
+  "folded": 0.0504,
+  "inside": 0.0411,
+  "reach": 0.25
+ },
+ "halfup_straight/hair": {
+  "depth": 2.533,
+  "folded": 0.1203,
+  "inside": 0.1503,
+  "reach": 0.125
+ },
+ "pigtails_wavy/hair": {
+  "depth": 0.982,
+  "folded": 0.0378,
+  "inside": 0.0243,
+  "reach": 0.5
+ },
+ "ponytail_coiled/hair": {
+  "depth": 1.747,
+  "folded": 0.0,
+  "inside": 0.1471,
+  "reach": 0.25
+ },
+ "ponytail_wavy/hair": {
+  "depth": 2.998,
+  "folded": 0.0391,
+  "inside": 0.1667,
+  "reach": 0.5
+ },
+ "pyk001/tors": {
+  "depth": 1.127,
+  "folded": 0.037,
+  "inside": 0.0833,
+  "reach": 0.5
+ },
+ "pyk004/tors": {
+  "depth": 2.078,
+  "folded": 0.0348,
+  "inside": 0.0707,
+  "reach": 0.25
+ },
+ "single_braid_coiled/hair": {
+  "depth": 1.591,
+  "folded": 0.0015,
+  "inside": 0.1823,
+  "reach": 0.125
+ },
+ "single_braid_straight/hair": {
+  "depth": 1.909,
+  "folded": 0.0352,
+  "inside": 0.6498,
+  "reach": 0.5
+ },
+ "slg002/helm": {
+  "depth": 0.894,
+  "folded": 0.0,
+  "inside": 0.146,
+  "reach": 0.125
+ },
+ "tog_g01/feat": {
+  "depth": 2.292,
+  "folded": 0.0649,
+  "inside": 0.1276,
+  "reach": 0.25
+ },
+ "tog_g03/feat": {
+  "depth": 2.22,
+  "folded": 0.056,
+  "inside": 0.1025,
+  "reach": 0.125
+ },
+ "tog_g05/feat": {
+  "depth": 1.696,
+  "folded": 0.0399,
+  "inside": 0.09,
+  "reach": 0.125
+ },
+ "twi_t01/feat": {
+  "depth": 0.609,
+  "folded": 0.0047,
+  "inside": 0.0381,
+  "reach": 0.25
+ },
+ "twi_t02/feat": {
+  "depth": 0.799,
+  "folded": 0.0003,
+  "inside": 0.0253,
+  "reach": 0.5
+ },
+ "twi_t03/feat": {
+  "depth": 1.445,
+  "folded": 0.0,
+  "inside": 0.0643,
+  "reach": 0.125
+ },
+ "visser/tors": {
+  "depth": 0.428,
+  "folded": 0.0244,
+  "inside": 0.0794,
+  "reach": 0.25
+ },
+ "wee_w01/hair": {
+  "depth": 1.819,
+  "folded": 0.0315,
+  "inside": 0.1533,
+  "reach": 0.25
+ },
+ "windswept_curly/hair": {
+  "depth": 1.628,
+  "folded": 0.0232,
+  "inside": 0.0829,
+  "reach": 0.125
+ }
+}
