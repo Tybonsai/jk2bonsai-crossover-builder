@@ -93,16 +93,53 @@ def build_index():
     return index
 
 
+class Rows:
+    """A table of whole numbers in a file, read as it is used: rows of plain ints."""
+
+    def __init__(self, table):
+        self.table = table
+
+    def __getitem__(self, i):
+        return self.table[i].tolist()
+
+
+def chunk_table(pak):
+    """What read_chunk needs of a pak's table of contents. Reading that table takes seconds and much memory, and
+    a first build starts hundreds of processes that need it: it is kept as plain numbers, for this version of
+    the pak (its size and date), and shared by all of them (mapped, not loaded)."""
+    import numpy as np
+    utoc = os.path.join(PAKS, pak + ".utoc")
+    stat = os.stat(utoc)
+    kept = OUT / "toc" / f"{pak}-{stat.st_size}-{stat.st_mtime_ns}.npy"
+    try:
+        flat = np.load(kept, mmap_mode="r")
+    except (OSError, ValueError):
+        toc = parse_toc(utoc)
+        flat = np.concatenate([[toc["block_size"], len(toc["offsets"])], np.array(toc["offsets"], np.int64).reshape(-1),
+                               np.array(toc["blocks"], np.int64).reshape(-1)]).astype(np.int64)
+        part = kept.with_suffix(f".{os.getpid()}.part")
+        try:
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            with open(part, "wb") as f:
+                np.save(f, flat)
+            part.replace(kept)
+        except OSError:                                         # another process kept it first, and has it open
+            part.unlink(missing_ok=True)
+    split = 2 + 2 * int(flat[1])
+    return {"block_size": int(flat[0]), "offsets": Rows(flat[2:split].reshape(-1, 2)), "blocks": Rows(flat[split:].reshape(-1, 3))}
+
+
 class Paks:
     """Lazy pak reader; decompresses chunks with the game's Oodle."""
 
     def __init__(self):
         self.index = build_index()
         self.tocs = {}
+        self.named = None
 
     def _toc(self, pak):
         if pak not in self.tocs:
-            self.tocs[pak] = parse_toc(os.path.join(PAKS, pak + ".utoc"))
+            self.tocs[pak] = chunk_table(pak)
         return self.tocs[pak]
 
     def lookup(self, package):
@@ -112,8 +149,12 @@ class Paks:
             key = key[len("/game/"):]
         if key in self.index:
             return key, self.index[key]
-        tail = "/" + key.rsplit("/", 1)[-1]
-        hits = [k for k in self.index if k.endswith(tail)]
+        if self.named is None:                                  # {asset name: its paths}
+            self.named = {}
+            for k in self.index:
+                if "/" in k:
+                    self.named.setdefault(k.rsplit("/", 1)[-1], []).append(k)
+        hits = self.named.get(key.rsplit("/", 1)[-1], [])
         if len(hits) == 1:
             return hits[0], self.index[hits[0]]
         if not hits:

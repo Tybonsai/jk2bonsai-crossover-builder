@@ -42,7 +42,8 @@ ANIMATED = ("bf2", "sf", "js")       # the games whose clips are optional
 
 
 class Stage:
-    """key, title: for the command line and the window; minutes: about how long, for the progress bar;
+    """key, title: for the command line and the window; minutes: about how long (half that on a fast PC),
+    for the progress bar;
     commands: scripts under tools/ with their arguments; uses: the games it reads (a change of one of
     them builds it again)."""
 
@@ -50,17 +51,18 @@ class Stage:
         self.key, self.title, self.minutes, self.uses, self.commands = key, title, minutes, uses, commands
 
 
+PHYSICS = ("zc-anim/zc_physics.py", "apply")
 ZC, ALL = ("jk2", "zc"), ("jk2", "zc") + ANIMATED
 STAGES = [
-    Stage("rules", "Reading the character creator's rules and colours", 2, ZC, ("zc-anim/zc_custom.py",)),
-    Stage("skeleton", "Fitting the skeleton", 2, ZC, ("mods/build_skeletons.py", "character")),
-    Stage("animations", "Fitting the animations", 5, ALL, ("mods/build_skeletons.py", "gameplay")),
-    Stage("parts", "Building heads, hair and outfits", 90, ZC, ("zc-anim/zc_parts.py", "build", "--lean")),
-    Stage("physics", "Adding cloth and hair physics", 17, ZC, ("zc-anim/zc_physics.py", "apply"), ("zc-anim/zc_parts.py", "pack")),
-    Stage("menus", "Building the menus", 2, ALL, ("zc-anim/build_zc_creator_menu.py",), ("zc-menu-theme/build_zc_menus.py",)),
-    Stage("saber", "Baking the lightsaber", 8, ZC, ("saber-zc/extract_blade.py",), ("saber-zc/bake_zc_saber.py",),
+    Stage("rules", "Reading the character creator's rules and colours", 1, ZC, ("zc-anim/zc_custom.py",)),
+    Stage("skeleton", "Fitting the skeleton", 0.5, ZC, ("mods/build_skeletons.py", "character")),
+    Stage("animations", "Fitting the animations", 1, ALL, ("mods/build_skeletons.py", "gameplay")),
+    Stage("parts", "Building heads, hair and outfits", 44, ZC, ("zc-anim/zc_parts.py", "build", "--lean")),
+    Stage("physics", "Adding cloth and hair physics", 9, ZC, PHYSICS, ("zc-anim/zc_parts.py", "pack")),
+    Stage("menus", "Building the menus", 0.5, ALL, ("zc-anim/build_zc_creator_menu.py",), ("zc-menu-theme/build_zc_menus.py",)),
+    Stage("saber", "Baking the lightsaber", 2, ZC, ("saber-zc/extract_blade.py",), ("saber-zc/bake_zc_saber.py",),
           ("saber-rgb/bake_saber_params.py",)),
-    Stage("packages", "Putting the packages together", 3, ALL, ("mods/build_mods.py", "--mods", "creator,animations,saber", "--packages-only")),
+    Stage("packages", "Putting the packages together", 2, ALL, ("mods/build_mods.py", "--mods", "creator,animations,saber", "--packages-only")),
 ]
 COUNT = re.compile(r"^(read|building) (\d+) of (\d+) kits")
 FAILED = re.compile(r"^(\d+) parts built, (\d+) failed")
@@ -165,18 +167,18 @@ def end_together():
 
 
 def jobs():
-    """How many kits to build at a time: a process takes up to 2 GB and most of a processor core."""
+    """How many kits to build at a time: a process takes up to 1.5 GB and a processor core."""
     class Memory(ctypes.Structure):
         _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in (
             "total", "free", "total_page", "free_page", "total_virtual", "free_virtual", "extended")]
     memory = Memory(length=ctypes.sizeof(Memory))
     ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory))
-    return max(1, min(6, (os.cpu_count() or 2) // 2, memory.free // (2 * games.GB)))
+    return max(1, min(6, (os.cpu_count() or 2) // 2, memory.free // (3 * games.GB // 2)))
 
 
 def run(command, env, report, progress):
     """One script; its output goes to the log. Its last lines are what a failure is explained with."""
-    if "--lean" in command:
+    if "--lean" in command or command == PHYSICS:
         command = (*command, "--jobs", str(jobs()))
     report("log", text=f"> {' '.join(command)}")
     child = subprocess.Popen([sys.executable, str(TOOLS / command[0]), *command[1:]], env=env, stdout=subprocess.PIPE,
@@ -239,7 +241,7 @@ def build(args, report, found, work, record):
 
 def replace(part, target, report):
     """part in target's place. The game keeps the packages it has loaded open: wait until it is closed, so that
-    a build of two hours does not end in "try again"."""
+    a long build does not end in "try again"."""
     told = False
     while True:
         try:

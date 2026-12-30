@@ -36,7 +36,7 @@ issue with the end of `build.log` from your working folder; everything else is b
 2. Start jk2bonsai. The main menu now has **ADD-ONS**: open the Crossover Builder there. (Or start
    `jk2bonsai-crossover-builder.exe` yourself.) It lists your games. If one is installed but not found, choose its folder.
 3. Choose a working folder with enough space and press **Build**. The first build takes
-   about two hours. You can stop: the next build goes on from there.
+   about half an hour on a fast PC (8 cores) and longer on others. You can stop: the next build goes on from there.
    If jk2bonsai is still open at the end, the builder asks you to close it.
 4. Start jk2bonsai again. The character creator is under Setup, Player.
 

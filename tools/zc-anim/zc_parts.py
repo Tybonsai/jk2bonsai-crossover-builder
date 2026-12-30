@@ -455,7 +455,22 @@ def paint_maps(manifest, group, work, size):
     return base_image, mask_image, [colors[k] if k in used else None for k in range(4)]
 
 
+HAIR_MADE = {}                       # hair_maps' results for one kit
+
+
 def hair_maps(manifest, group, work, size, slot="hair"):
+    """hair_images, each once: a head's 30 beards and eyebrows are different cards with the same few textures."""
+    material = material_of(manifest, group)
+    textures = manifest["materials"].get(material, {}).get("textures", {})
+    key = (str(work), material, tuple(sorted(textures.items())), size, slot)
+    if key not in HAIR_MADE:
+        if any(kept[0] != key[0] for kept in HAIR_MADE):        # another kit's: done with
+            HAIR_MADE.clear()
+        HAIR_MADE[key] = hair_images(manifest, group, work, size, slot)
+    return HAIR_MADE[key]
+
+
+def hair_images(manifest, group, work, size, slot):
     """(base, kind, mean grey) for a hair, eyebrow or beard material, None without a mask.
 
     Cards: the grey strand texture with its opacity (the mask's green channel); the engine
@@ -2585,6 +2600,7 @@ def build(args):
         # heads take the colour of their neck's rim from the bare torso (body_seam): its textures stay till the end
         bare = next(p["kit"] for p in parts if p["mesh"].endswith("/sk_haam_hum_b00_tors"))
         config, _meshes = kit_config(bare, kits[bare])
+        config["temporary"] = True
         zcp_port.fetch_textures(config)
         zcp_port.stage_textures(config)
         # and it goes first: female versions read what its arms were built with (build_female)
@@ -2609,6 +2625,7 @@ def build(args):
         if not todo and not female:
             continue
         config, meshes = kit_config(kit, members)
+        config["temporary"] = lean
         try:
             manifest = zcp_port.manifest_path(config)
             have = json.loads(manifest.read_text()) if manifest.exists() else {}

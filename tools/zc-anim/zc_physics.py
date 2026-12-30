@@ -2,7 +2,7 @@
 
     python tools/zc-anim/zc_physics.py survey                  # which parts have physics, and what kind
     python tools/zc-anim/zc_physics.py show <id>               # one part's system: particles, colliders
-    python tools/zc-anim/zc_physics.py apply [--only <id,...>] # add the systems to the built parts (out/parts)
+    python tools/zc-anim/zc_physics.py apply [--only <id,...>] [--jobs <n>] # add the systems to the built parts (out/parts)
 
 Zero Company moves cloth and hair two ways, and a part has physics here exactly when it has it there:
 
@@ -45,6 +45,8 @@ import json
 import re
 import struct
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
@@ -572,9 +574,9 @@ def systems_of(part, hybrid, mesh=None):
     return out
 
 
-def chain_records(system, owner, mesh, hybrid, positions, female=False):
-    """Per GLM vertex (bind positions): up to 4 (output, weight) of the chain bones it moves with, from
-    the Zero Company vertex nearest it (any of the mesh's LODs)."""
+def chain_vertices(owner, mesh, hybrid, female=False):
+    """(a search tree of the mesh's vertices of all LODs in bind pose, each one's up to 4 (output, weight) of
+    the chain bones it moves with): what chain_records reads, the same for every surface of a part."""
     from scipy.spatial import cKDTree
     from zcp_mesh import section_map_per_vertex
     target, rebind, _worst = bzm.bone_binding(mesh, hybrid, per_bone=female)
@@ -592,7 +594,13 @@ def chain_records(system, owner, mesh, hybrid, positions, female=False):
                     acc[o] = acc.get(o, 0.0) + w / total
             pts.append(pos[v])
             recs.append(sorted(acc.items(), key=lambda kv: -kv[1])[:4])
-    tree = cKDTree(np.array(pts))
+    return cKDTree(np.array(pts)), recs
+
+
+def chain_records(system, owner, mesh, hybrid, positions, female=False, vertices=None):
+    """Per GLM vertex (bind positions): up to 4 (output, weight) of the chain bones it moves with, from
+    the Zero Company vertex nearest it (any of the mesh's LODs)."""
+    tree, recs = vertices or chain_vertices(owner, mesh, hybrid, female)
     _d, near = tree.query(positions)
     return [recs[i] for i in near]
 
@@ -741,9 +749,10 @@ def apply_part(part, hybrid, female=False):
     moving = 0
     for system, owner in found:
         sblob = system.blob(hybrid.scale)
+        vertices = chain_vertices(owner, mesh, hybrid, female) if system.kind == 1 else None
         for l, level in enumerate(positions):
             for s, pos in enumerate(level):
-                recs = chain_records(system, owner, mesh, hybrid, pos, female) if system.kind == 1 \
+                recs = chain_records(system, owner, mesh, hybrid, pos, female, vertices) if system.kind == 1 \
                     else cloth_records(system, pos, hybrid.scale)
                 if not any(recs):
                     continue
@@ -796,24 +805,39 @@ def show(args):
         print("  colliders", [(hybrid.names[c[0]], round(c[3], 2), round(c[4], 2)) for c in system.colliders])
 
 
+HYBRID = None                        # (apply_both's)
+
+
+def apply_both(part):
+    """A part's model and its female version: (how many have physics now, what to say about them)."""
+    phys, _abps, clothing = sources(part["mesh"])
+    if not phys and not clothing:
+        return 0, []
+    global HYBRID
+    if HYBRID is None:                                          # (once in each process)
+        HYBRID = zca_hybrid.load()
+    done, lines = 0, []
+    for female in (False, True):
+        try:
+            summary = apply_part(part, HYBRID, female)
+        except (OSError, StopIteration, KeyError) as error:
+            lines.append(f"  {part['id']}{'_f' if female else ''}: {error}")
+            continue
+        if summary:
+            done += 1
+            lines.append(f"  {summary['file']}: {summary['systems']}, {summary['moving']} vertices move (finest level)")
+    return done, lines
+
+
 def apply(args):
-    hybrid = zca_hybrid.load()
+    """Each part writes only its own files, so they are shared out over --jobs processes."""
+    parts = [p for p in load_parts() if not args.only or p["id"] in args.only]
     done = 0
-    for part in load_parts():
-        if args.only and part["id"] not in args.only:
-            continue
-        phys, _abps, clothing = sources(part["mesh"])
-        if not phys and not clothing:
-            continue
-        for female in (False, True):
-            try:
-                summary = apply_part(part, hybrid, female)
-            except (OSError, StopIteration, KeyError) as error:
-                print(f"  {part['id']}{'_f' if female else ''}: {error}")
-                continue
-            if summary:
-                done += 1
-                print(f"  {summary['file']}: {summary['systems']}, {summary['moving']} vertices move (finest level)")
+    with ProcessPoolExecutor(args.jobs) if args.jobs > 1 else nullcontext() as pool:
+        for count, lines in (pool.map if pool else map)(apply_both, parts):
+            done += count
+            for line in lines:
+                print(line, flush=True)
     print(f"{done} part models have physics")
 
 
@@ -828,6 +852,7 @@ def main():
     s.set_defaults(fn=show)
     s = sub.add_parser("apply")
     s.add_argument("--only", type=lambda t: t.split(","))
+    s.add_argument("--jobs", type=int, default=1, help="how many parts at a time, each in a process of its own")
     s.set_defaults(fn=apply)
     args = ap.parse_args()
     args.fn(args)

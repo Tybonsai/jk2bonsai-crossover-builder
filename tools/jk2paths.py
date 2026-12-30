@@ -114,15 +114,24 @@ STORE = LOCAL / "store"
 
 
 def stored(game, path, read):
-    """The bytes of one file of a game: from the store, or read(), kept in the store first."""
+    """The bytes of one file of a game: from the store, or read(), kept in the store first. Several processes
+    may want the same file at once: each writes its own copy, and the first one done is the one kept."""
     dest = STORE / game / path.lstrip("/").replace(":", "_")
     if dest.exists():
-        return dest.read_bytes()
+        try:
+            return dest.read_bytes()
+        except PermissionError:                                 # another process is just putting it there
+            pass
     data = read()
     dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_name(dest.name + ".part")
+    tmp = dest.with_name(f"{dest.name}.{os.getpid()}.part")
     tmp.write_bytes(data)
-    tmp.replace(dest)
+    try:
+        tmp.rename(dest)                                        # (on Windows: refused if it is there)
+    except OSError:
+        tmp.unlink(missing_ok=True)
+        if not dest.exists():
+            raise
     return data
 
 

@@ -242,6 +242,8 @@ def stage_textures(config):
             stale.unlink()
     groups = material_groups(config, manifest)
     sizes = config.get("texture_sizes", {})
+    # textures deleted once the kit is built (zc_parts.tidy) are not worth the time compressing takes
+    packed = {"compress_level": 0} if config.get("temporary") else {}
     for mat, group in groups.items():
         info = manifest["materials"].get(mat, {"textures": {}, "scalars": {}, "vectors": {}})
         decoded = {}
@@ -252,7 +254,7 @@ def stage_textures(config):
             out = png / f"{stem}.png"
             if not out.exists():
                 image, tinfo = decode_texture(work / "raw" / f"{stem}.uasset")
-                Image.fromarray(image, "RGBA").save(out)
+                Image.fromarray(image, "RGBA").save(out, **packed)
                 print(f"  decoded {stem} {tinfo['format']} {tinfo['width']}x{tinfo['height']}"
                       + ("" if tinfo["virtual"] else " (regular)"))
             decoded[role] = out
@@ -274,7 +276,8 @@ def stage_textures(config):
         size = sizes.get(group, min(native, config.get("max_texture_size", 2048)))
         image = composite(decoded["D"], decoded.get("TINT"), decoded.get("N"), colors, size)
         image.save(final / f"{group}.jpg", quality=92)
-        image.resize((512, 512), Image.LANCZOS).save(final / f"{group}_preview.png")
+        if not config.get("temporary"):
+            image.resize((512, 512), Image.LANCZOS).save(final / f"{group}_preview.png")
         print(f"{mat} -> {group}.jpg {size} colors {[None if c is None else [round(x, 3) for x in c] for c in colors]}")
     manifest["groups"] = groups
     manifest_path(config).write_text(json.dumps(manifest, indent=1))

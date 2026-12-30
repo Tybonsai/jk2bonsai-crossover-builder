@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+- The first build takes about half as long: 30 minutes instead of 63 on an 8-core PC. What it makes is the same.
+- It works on more heads and outfits at once when your PC has the memory for it, and on the cloth and hair physics
+  several at a time.
+
+What you built with 0.1.0 stays as it is: there is no need to build again.
+
 ## 0.1.0
 
 The first version.
